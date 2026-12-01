@@ -1,13 +1,18 @@
 import express from 'express'
-import { registerUserController as registerUserController } from '../controller/auth.controller';
-
-
-const authrouter=express.Router();
+import { registerUserController as registerUserController , loginUserController as loginUserController } from '../controller/auth.controller.js';
+const authRouter=express.Router();
 
 /**
  * @route POST api/auth/register
  * @description register a new user
  * @access Public
  */
-authrouter.post('/register',registerUserController);
-export {authrouter};
+authRouter.post('/register',registerUserController);
+
+/**
+ * @route POST api/auth/login
+ * @description to login a user
+ * @access Public
+ */
+authRouter.post('/login',loginUserController);
+export {authRouter};
