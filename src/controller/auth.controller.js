@@ -1,13 +1,14 @@
 import { usersModel as usersModel } from "../models/user.model.js";
+import {blackListTokensModel as blackListTokensModel} from "../models/blacklistTokens.model.js"
 import bcrypt from 'bcrypt'
 import jwt from "jsonwebtoken";
+import mongoose from "mongoose";
 /**
  * @description checks if the user email is already registered or username is already taken or no if it is 
  * not present then it will just create the user in the db and return jwt token to the user in cookie
  *  @access Public
  */
 async function registerUserController(req,res){
-    console.log("hello ji", req.body);
     const {username , email , password}=req.body;
     if(!username || !email || !password){
         return res.status(400).json("please provide all info (username , email , password)");
@@ -92,4 +93,22 @@ async function loginUserController(req,res){
         }});
 }
 
-export {registerUserController,loginUserController}
+/**
+ * @description it will run when a user tries to logout so first we will just remove the cookie (token) and then add that token to blacklist
+ *  @access Public
+ */
+async function logoutUserController(req,res){
+    const token=req.cookie.token;
+    console.log(token);
+    if(token){
+        await blackListTokensModel.create({token:token})
+    }
+
+    res.clearCookie("token");
+
+    res.status(200).json({
+    message: "logout is successful"
+   });
+}
+
+export {registerUserController,loginUserController,logoutUserController}

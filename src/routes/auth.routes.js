@@ -1,5 +1,7 @@
 import express from 'express'
-import { registerUserController as registerUserController , loginUserController as loginUserController } from '../controller/auth.controller.js';
+import { registerUserController as registerUserController , loginUserController as loginUserController, logoutUserController } from '../controller/auth.controller.js';
+
+
 const authRouter=express.Router();
 
 /**
@@ -15,4 +17,13 @@ authRouter.post('/register',registerUserController);
  * @access Public
  */
 authRouter.post('/login',loginUserController);
+
+
+/**
+ * @route GET api/auth/logout
+ * @description to logout a user
+ * @access Public
+ */
+authRouter.get('/logout',logoutUserController)
+
 export {authRouter};
