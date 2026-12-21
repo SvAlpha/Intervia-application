@@ -41,17 +41,17 @@ async function registerUserController(req,res){
             expiresIn:'1d'
         }
     )
-    console.log(token);
     res.cookie("token",token);
 
-    res.status(201).json({message:"User Created Succesfully",
+    if(token){
+         return res.status(201).json({message:"User Created Succesfully",
         user:{
             id : user._id,
             username:username,
             email : email
         }
     })
-
+    }
         return res.status(500).json("internal server error");
 }
 
@@ -117,7 +117,7 @@ async function getMeController(req,res) {
     const id=req.user.id;
 const user=await usersModel.findById(id);
 
-if(usersModel){
+if(user){
     return res.status(200).json({user:{
             id : id,
             username:user.userName,

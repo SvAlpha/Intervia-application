@@ -1,12 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Alata&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
 *{
     margin: 0%;
     padding: 0%;
     box-sizing: border-box;
 }
 
+:root {
+  --color-background: #0c1325;
+  --color-surface-low: #151b2e;
+  --color-surface: #191f32;
+  --color-surface-high: #23293d;
+  --color-surface-bright: #33384d;
+  --color-on-surface: #dce1fc;
+  --color-on-surface-variant: #b9c7df;
+  --color-outline: #8392a8;
+  --color-outline-variant: #3a485b;
+  --color-primary: #ff4e7d;
+  --color-primary-content: #370011;
+  --font-display: 'Alata', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+}
+
 html,body,#root{
 height: 100%;
 width: 100%;
-background-color: #161616;
+background-color: var(--color-background);
+}
+
+body {
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
 }
 
