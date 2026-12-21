@@ -124,14 +124,6 @@ function Home() {
 
   return (
     <main className="interview-home">
-      <header className="prep-topbar">
-        <Link className="prep-brand" to="/" aria-label="Interview Studio home">
-          <HomeMark />
-          <span>Interview Studio</span>
-        </Link>
-        <p className="prep-topbar-context">INTERVIEW PREPARATION</p>
-      </header>
-
       <div className="prep-page">
         <nav className="prep-breadcrumb" aria-label="Breadcrumb">
           <span>Preparation</span>
